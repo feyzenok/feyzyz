@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+
+  {% block content %}
+  <h1>all posts</h1>
+{% for post in posts %}
+<div>
+    <h4>{{ post.title }}</h4>
+    <p>{{ post.content }}</p>
+    <p>{{ post.created_at }}</p>
+    <p>Created by:{{ post.user.username }}</p>
+    <a href="{% url 'update_post_view' pk=post.pk %}">edit</a>
+    <a href="{% url 'delete_post_view' pk=post.pk %}">delete</a>
+</div>
+{% endfor %}
+{% endblock %}

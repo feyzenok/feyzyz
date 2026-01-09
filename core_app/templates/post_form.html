@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+
+  {% block content %}
+<style>
+    .my-form {
+    padding: 10px;
+    display: block;
+
+</style>
+<h1>create post</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Create a post</button>
+</form>
+  {% endblock %}S

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+
+  {% block content %}
+<h1>Delete Post {{ post.title }}?</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">yes</button>
+    <a href="{% url 'post_list' %}">no</a>
+</form>
+  {% endblock %}

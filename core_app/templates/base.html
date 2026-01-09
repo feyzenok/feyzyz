@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+   <style>
+    * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+        background: #111;
+        color: white;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: #4da3ff;
+        text-decoration: none;
+    }
+
+    .nav a {
+        margin-left: 15px;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .nav a:hover {
+        color: #4da3ff;
+    }
+
+    /* ===== AUTH CARD ===== */
+    .auth-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .auth-card {
+        background: white;
+        padding: 35px;
+        width: 100%;
+        max-width: 380px;
+        border-radius: 14px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        animation: fade 0.6s ease;
+    }
+
+    @keyframes fade {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .auth-card h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1e1e2f;
+    }
+
+    .auth-card p {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .auth-card label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .auth-card input {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .auth-card input:focus {
+        outline: none;
+        border-color: #4da3ff;
+        box-shadow: 0 0 0 2px rgba(77,163,255,0.3);
+    }
+
+    .auth-card button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #4da3ff;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .auth-card button:hover {
+        background: #2c82e0;
+        transform: translateY(-1px);
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+    }
+
+    .auth-footer a {
+        color: #4da3ff;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 12px;
+        color: #aaa;
+    }
+</style> }
+</style>
+
+</style>
+<body>
+  <header>
+            <a>My App</a>
+  <div>
+      {% if user.is_authenticated %}
+      <p>HI, username</p>
+      <a href="{% url 'logout_view'%}">logout</a>
+      <a href="{% url 'create_post_view'%}">create</a>
+      {% else %}
+      <a href="{% url 'register_view'%}">sign up</a>
+      <a href="{% url 'login_view'%}">login</a>
+      {% endif %}
+
+  </div>
+ </header>
+  {% block content %}
+  {% endblock %}
+<footer>
+    &copy;2026. FEyz APp
+</footer>
+</body>
+</html>
